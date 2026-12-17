@@ -1,0 +1,387 @@
+{
+  "summary": {
+    "model": "qwen3.7-flash",
+    "temperature": 0.1,
+    "count": 24,
+    "exact_matches": 23,
+    "exact_match": 0.9583333333333334,
+    "micro_f1": 0.9863013698630136,
+    "p50_seconds": 0.95835,
+    "p95_seconds": 1.7171599999999991,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "query": "明天北京会不会下雨？",
+      "expected": [
+        "weather"
+      ],
+      "user_queries": {
+        "weather": "明天北京会不会下雨？"
+      },
+      "follow_up_message": "",
+      "seconds": 1.82,
+      "predicted": [
+        "weather"
+      ]
+    },
+    {
+      "query": "杭州这个周末气温怎么样",
+      "expected": [
+        "weather"
+      ],
+      "user_queries": {
+        "weather": "杭州这个周末气温怎么样"
+      },
+      "follow_up_message": "",
+      "seconds": 0.5325,
+      "predicted": [
+        "weather"
+      ]
+    },
+    {
+      "query": "查一下下周一从上海去深圳的航班",
+      "expected": [
+        "flight"
+      ],
+      "user_queries": {
+        "flight": "查一下2026-12-21从上海去深圳的航班"
+      },
+      "follow_up_message": "",
+      "seconds": 0.919,
+      "predicted": [
+        "flight"
+      ]
+    },
+    {
+      "query": "成都飞广州今晚还有经济舱吗",
+      "expected": [
+        "flight"
+      ],
+      "user_queries": {
+        "flight": "查询2026年12月15日成都飞往广州今晚的经济舱机票余票情况"
+      },
+      "follow_up_message": "",
+      "seconds": 1.2045,
+      "predicted": [
+        "flight"
+      ]
+    },
+    {
+      "query": "明天南京到苏州的高铁余票",
+      "expected": [
+        "train"
+      ],
+      "user_queries": {
+        "train": "明天南京到苏州的高铁余票"
+      },
+      "follow_up_message": "",
+      "seconds": 0.5833,
+      "predicted": [
+        "train"
+      ]
+    },
+    {
+      "query": "查一下周五北京到西安的卧铺",
+      "expected": [
+        "train"
+      ],
+      "user_queries": {
+        "train": "查一下2026-12-18北京到西安的卧铺"
+      },
+      "follow_up_message": "",
+      "seconds": 0.9798,
+      "predicted": [
+        "train"
+      ]
+    },
+    {
+      "query": "上海下个月有哪些演唱会有票？",
+      "expected": [
+        "concert"
+      ],
+      "user_queries": {
+        "concert": "上海2027年1月有哪些演唱会有票？"
+      },
+      "follow_up_message": "",
+      "seconds": 0.7423,
+      "predicted": [
+        "concert"
+      ]
+    },
+    {
+      "query": "想看杭州的演唱会，看台票多少钱",
+      "expected": [
+        "concert"
+      ],
+      "user_queries": {
+        "concert": "想看杭州的演唱会，看台票多少钱"
+      },
+      "follow_up_message": "",
+      "seconds": 0.8945,
+      "predicted": [
+        "concert"
+      ]
+    },
+    {
+      "query": "订两张明天G12次二等座",
+      "expected": [
+        "order"
+      ],
+      "user_queries": {
+        "order": "订两张明天G12次二等座"
+      },
+      "follow_up_message": "",
+      "seconds": 0.9369,
+      "predicted": [
+        "order"
+      ]
+    },
+    {
+      "query": "帮我预订明天CA1234的经济舱一张",
+      "expected": [
+        "order"
+      ],
+      "user_queries": {
+        "order": "帮我预订明天CA1234的经济舱一张"
+      },
+      "follow_up_message": "",
+      "seconds": 0.7517,
+      "predicted": [
+        "order"
+      ]
+    },
+    {
+      "query": "给我买两张周六上海的演唱会门票",
+      "expected": [
+        "order"
+      ],
+      "user_queries": {
+        "concert": "查询周六在上海举办的演唱会门票信息",
+        "order": "购买两张周六在上海的演唱会门票"
+      },
+      "follow_up_message": "",
+      "seconds": 1.0226,
+      "predicted": [
+        "concert",
+        "order"
+      ]
+    },
+    {
+      "query": "杭州适合亲子的景点有哪些",
+      "expected": [
+        "attraction"
+      ],
+      "user_queries": {
+        "attraction": "杭州适合亲子的景点有哪些"
+      },
+      "follow_up_message": "",
+      "seconds": 0.883,
+      "predicted": [
+        "attraction"
+      ]
+    },
+    {
+      "query": "推荐西安古城半日游路线",
+      "expected": [
+        "attraction"
+      ],
+      "user_queries": {
+        "attraction": "推荐西安古城半日游路线"
+      },
+      "follow_up_message": "",
+      "seconds": 0.7494,
+      "predicted": [
+        "attraction"
+      ]
+    },
+    {
+      "query": "写一段Python排序代码",
+      "expected": [
+        "out_of_scope"
+      ],
+      "user_queries": {},
+      "follow_up_message": "你好，我是智能旅行助手，欢迎您向我提问",
+      "seconds": 0.6227,
+      "predicted": [
+        "out_of_scope"
+      ]
+    },
+    {
+      "query": "下周北京的天气和故宫游览建议",
+      "expected": [
+        "weather",
+        "attraction"
+      ],
+      "user_queries": {
+        "weather": "下周北京的天气如何",
+        "attraction": "故宫游览建议"
+      },
+      "follow_up_message": "",
+      "seconds": 0.8633,
+      "predicted": [
+        "weather",
+        "attraction"
+      ]
+    },
+    {
+      "query": "明天杭州天气如何，上海到杭州的高铁有哪些",
+      "expected": [
+        "weather",
+        "train"
+      ],
+      "user_queries": {
+        "weather": "明天杭州天气如何",
+        "train": "上海到杭州的高铁有哪些"
+      },
+      "follow_up_message": "",
+      "seconds": 0.9899,
+      "predicted": [
+        "weather",
+        "train"
+      ]
+    },
+    {
+      "query": "查查周五成都飞北京的机票和北京的天气",
+      "expected": [
+        "flight",
+        "weather"
+      ],
+      "user_queries": {
+        "flight": "查询2026年12月18日从成都飞往北京的机票",
+        "weather": "查询北京今天的天气"
+      },
+      "follow_up_message": "",
+      "seconds": 1.1761,
+      "predicted": [
+        "flight",
+        "weather"
+      ]
+    },
+    {
+      "query": "查周末上海的演唱会票，顺便推荐上海景点",
+      "expected": [
+        "concert",
+        "attraction"
+      ],
+      "user_queries": {
+        "concert": "查询2026年12月19日至20日上海的演唱会票务信息",
+        "attraction": "推荐上海适合周末游玩的景点及攻略"
+      },
+      "follow_up_message": "",
+      "seconds": 1.2184,
+      "predicted": [
+        "concert",
+        "attraction"
+      ]
+    },
+    {
+      "query": "明天北京到上海坐飞机和高铁分别多少钱",
+      "expected": [
+        "flight",
+        "train"
+      ],
+      "user_queries": {
+        "flight": "明天北京到上海坐飞机多少钱",
+        "train": "明天北京到上海坐高铁多少钱"
+      },
+      "follow_up_message": "",
+      "seconds": 1.4042,
+      "predicted": [
+        "flight",
+        "train"
+      ]
+    },
+    {
+      "query": "查周六广州到深圳的火车票，再查深圳演唱会门票",
+      "expected": [
+        "train",
+        "concert"
+      ],
+      "user_queries": {
+        "train": "查2026-12-19广州到深圳的火车票",
+        "concert": "查深圳演唱会门票"
+      },
+      "follow_up_message": "",
+      "seconds": 0.7432,
+      "predicted": [
+        "train",
+        "concert"
+      ]
+    },
+    {
+      "query": "北京明天冷吗？帮我订一张明天G2的商务座",
+      "expected": [
+        "weather",
+        "order"
+      ],
+      "user_queries": {
+        "weather": "北京明天天气冷吗？",
+        "order": "帮我预订一张明天（2026-12-16）G2次列车的商务座车票，出发地为北京。"
+      },
+      "follow_up_message": "",
+      "seconds": 1.3285,
+      "predicted": [
+        "weather",
+        "order"
+      ]
+    },
+    {
+      "query": "周五上海飞成都有哪些航班？成都哪里好玩？",
+      "expected": [
+        "flight",
+        "attraction"
+      ],
+      "user_queries": {
+        "flight": "查询2026年12月18日（周五）从上海飞往成都的航班信息",
+        "attraction": "成都哪里好玩？"
+      },
+      "follow_up_message": "",
+      "seconds": 1.7687,
+      "predicted": [
+        "flight",
+        "attraction"
+      ]
+    },
+    {
+      "query": "明天去杭州，从南京坐高铁还有票吗？天气如何？西湖怎么玩？",
+      "expected": [
+        "train",
+        "weather",
+        "attraction"
+      ],
+      "user_queries": {
+        "train": "查询2026-12-16从南京到杭州的高铁票余票情况",
+        "weather": "查询2026-12-16杭州的天气情况",
+        "attraction": "杭州西湖的游玩攻略和路线推荐"
+      },
+      "follow_up_message": "",
+      "seconds": 1.4251,
+      "predicted": [
+        "train",
+        "weather",
+        "attraction"
+      ]
+    },
+    {
+      "query": "查明天厦门的天气、北京到厦门的机票和厦门的演唱会门票",
+      "expected": [
+        "weather",
+        "flight",
+        "concert"
+      ],
+      "user_queries": {
+        "weather": "查明天厦门的天气",
+        "flight": "查询北京到厦门的机票",
+        "concert": "查询厦门的演唱会门票"
+      },
+      "follow_up_message": "",
+      "seconds": 1.0343,
+      "predicted": [
+        "weather",
+        "flight",
+        "concert"
+      ]
+    }
+  ]
+}

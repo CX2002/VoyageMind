@@ -1,0 +1,18 @@
+[Unit]
+Description=VoyageMind app
+After=network-online.target mysql.service
+[Service]
+User=voyagemind
+Restart=always
+RestartSec=8
+WorkingDirectory=/caoshutong/project2
+Environment=HOME=/caoshutong/project2/logs
+Environment=TZ=Asia/Shanghai
+Environment=SMARTVOYAGE_BASE_PATH=/project2
+ExecStart=/caoshutong/project2/.venv/bin/python -u -m uvicorn app:app --host 127.0.0.1 --port 8517
+MemoryMax=400M
+NoNewPrivileges=yes
+PrivateTmp=yes
+[Install]
+WantedBy=multi-user.target
+

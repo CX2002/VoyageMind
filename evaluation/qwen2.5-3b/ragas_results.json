@@ -1,0 +1,255 @@
+{
+  "config": {
+    "samples_sha256": "585d627f659be6f1e505783c8746c280fe82f97d7212fffed9048ed6c3e22c50",
+    "judge": "qwen2.5:3b",
+    "embedding": "bge-m3",
+    "ragas": "0.4.3",
+    "strictness": 1
+  },
+  "metrics": [
+    "answer_relevancy",
+    "context_precision",
+    "context_recall",
+    "faithfulness"
+  ],
+  "summary": {
+    "hit@1": {
+      "hits": 29,
+      "count": 30,
+      "rate": 0.9666666666666667
+    },
+    "hit@2": {
+      "hits": 30,
+      "count": 30,
+      "rate": 1.0
+    },
+    "answer_relevancy": {
+      "mean": 0.6486120697532226,
+      "valid": 30
+    },
+    "context_precision": {
+      "mean": 0.949999999905,
+      "valid": 30
+    },
+    "context_recall": {
+      "mean": 1.0,
+      "valid": 30
+    },
+    "faithfulness": {
+      "mean": 0.7783333333333333,
+      "valid": 30
+    }
+  },
+  "rows": [
+    {
+      "user_input": "北京故宫只有半天，怎样少走回头路？",
+      "answer_relevancy": 0.7648253069830458,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "带老人逛北京皇家园林，不想爬山，去哪儿好？",
+      "answer_relevancy": 0.597254987890505,
+      "context_precision": 0.49999999995,
+      "context_recall": 1.0,
+      "faithfulness": 0.5
+    },
+    {
+      "user_input": "北京哪里能带小朋友感受声音在围墙间传播？",
+      "answer_relevancy": 0.3523596580367838,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "想在北京从高处拍紫禁城的屋顶，去哪取景？",
+      "answer_relevancy": 0.7267836972264118,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "上海想看浦东亮灯，在哪儿等天黑？",
+      "answer_relevancy": 0.4479487306425753,
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "上海下雨，孩子对青铜器有兴趣，怎么安排？",
+      "answer_relevancy": 0.7810944286197541,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "上海哪座古典园林适合用门洞拍照片？",
+      "answer_relevancy": 0.5351337255837643,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "上海想逛弄堂买手作，去哪儿？",
+      "answer_relevancy": 0.38786630296048674,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.6666666666666666
+    },
+    {
+      "user_input": "杭州带长辈走西湖哪一段比较轻松？",
+      "answer_relevancy": 0.597293799483605,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.5
+    },
+    {
+      "user_input": "杭州哪里可以边逛茶田边品茶？",
+      "answer_relevancy": 0.8380629399962066,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "在杭州想让小朋友看水鸟，又怕走太远怎么办？",
+      "answer_relevancy": 0.643028335728171,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.75
+    },
+    {
+      "user_input": "杭州雨天想看玉琮，带孩子去哪儿？",
+      "answer_relevancy": 0.38673366667396986,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "西安傍晚想登高看看老城的街道，在哪儿上城墙？",
+      "answer_relevancy": 0.7956881618624159,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.0
+    },
+    {
+      "user_input": "第一次看兵马俑，三个坑推荐什么顺序？",
+      "answer_relevancy": 0.6050702249087092,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.3333333333333333
+    },
+    {
+      "user_input": "西安晚上想拍唐风建筑，从大雁塔附近怎么走？",
+      "answer_relevancy": 0.6350573696107382,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.5
+    },
+    {
+      "user_input": "西安想集中看周秦汉唐的藏品，时间短选哪些？",
+      "answer_relevancy": 0.6487217059419793,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "成都看熊猫安排在什么时候，怎样少走路？",
+      "answer_relevancy": 0.7220293858991014,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "成都想看老院落再喝咖啡，怎么逛巷子？",
+      "answer_relevancy": 0.6044105612773121,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "成都带孩子边走边读唐诗，去哪里合适？",
+      "answer_relevancy": 0.5780120323371956,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "成都哪里适合喝盖碗茶看本地人的日常？",
+      "answer_relevancy": 0.7099031444452548,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "南京中山陵想拍对称的林荫大道，站在哪里？",
+      "answer_relevancy": 0.7116455201597276,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.5
+    },
+    {
+      "user_input": "南京秦淮河边哪里能拍夜晚的灯光倒影？",
+      "answer_relevancy": 0.7896465037623238,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.75
+    },
+    {
+      "user_input": "南京下雨天想看复古街道，有室内推荐吗？",
+      "answer_relevancy": 0.7755936851994165,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.0
+    },
+    {
+      "user_input": "南京夏天想把荷花和城墙拍在一起，去哪？",
+      "answer_relevancy": 0.7956211408990745,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "广州喜欢欧式建筑和树影，哪条街适合拍照？",
+      "answer_relevancy": 0.7347325473223175,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.75
+    },
+    {
+      "user_input": "广州哪里适合拍塔和江面上的倒影？",
+      "answer_relevancy": 0.7913549691195791,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.6
+    },
+    {
+      "user_input": "广州哪里可以看岭南木雕和屋脊上的陶塑？",
+      "answer_relevancy": 0.5759692115673785,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "苏州夏天想在古典园林里赏荷，怎么走？",
+      "answer_relevancy": 0.5175621501988422,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "苏州想沿河散步、找茶馆听评弹，推荐哪里？",
+      "answer_relevancy": 0.696256905652171,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "user_input": "苏州想拍几何天窗和庭院里的片石假山，去哪？",
+      "answer_relevancy": 0.7127012926078615,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.5
+    }
+  ]
+}

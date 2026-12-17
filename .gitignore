@@ -1,0 +1,33 @@
+# 密钥与本地配置
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 日志
+*.log
+logs/
+
+# 系统与 IDE
+.DS_Store
+.idea/
+.vscode/
+
+.uv-cache/
+data/memory.sqlite3*
+.env.setup-*
+data/accounts.sqlite3*
+
+# 本机数据和密钥
+.env.*
+!.env.example
+data/
+*.sqlite*
+*.db
+*.pem
+*.key
+test/weather_data_exmple.txt

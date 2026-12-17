@@ -1,0 +1,13 @@
+[Unit]
+Description=VoyageMind tickets
+After=network-online.target mysql.service
+[Service]
+User=voyagemind
+WorkingDirectory=/caoshutong/project2
+Environment=HOME=/caoshutong/project2/logs
+Environment=TZ=Asia/Shanghai
+ExecStart=/caoshutong/project2/.venv/bin/python -u travel_data.py tickets
+NoNewPrivileges=yes
+PrivateTmp=yes
+[Install]
+WantedBy=multi-user.target

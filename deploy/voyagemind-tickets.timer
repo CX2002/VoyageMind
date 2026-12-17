@@ -1,0 +1,7 @@
+[Unit]
+Description=Refresh VoyageMind tickets
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=6h
+[Install]
+WantedBy=timers.target

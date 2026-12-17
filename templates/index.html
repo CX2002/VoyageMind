@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="base" content="{{ base }}">
+    <title>VoyageMind（智途） · 旅行助手</title>
+    <link rel="stylesheet" href="{{ base }}/assets/app.css">
+</head>
+<body>
+<aside id="rail">
+    <div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#087768"/><path d="M27 8 20 26 16 19 9 16Z" fill="#fff"/><path d="M16 19 27 8 20 26Z" fill="#a7e5cf"/></svg> <span>VoyageMind<span class="brand-cn">（智途）</span></span></div>
+    <button class="primary" id="create-chat">＋　新对话</button>
+    <div class="rail-label">最近对话</div>
+    <div id="history-list"></div>
+    <div class="rail-foot">
+        <button class="ghost" id="preferences">旅行偏好</button>
+        <button class="ghost" id="open-services">服务详情</button>
+        <button id="account">登录 / 注册</button>
+    </div>
+</aside>
+<button id="shade" aria-label="收起侧栏" hidden></button>
+<div class="workspace">
+<header class="nav">
+    <button id="menu" aria-label="对话菜单">☰</button>
+    <span id="current-title">新对话</span>
+    <div class="actions">
+        <button class="ghost" id="rename">重命名</button>
+        <button class="ghost" id="new-chat">清空</button>
+        <button class="ghost" id="remove-chat">删除</button>
+    </div>
+</header>
+<nav class="tabs">
+    <button class="tab is-active" data-panel="chat">旅行助手</button>
+    <button class="tab" data-panel="weather">天气</button>
+    <button class="tab" data-panel="tickets">票务</button>
+    <button class="tab" data-panel="places">景点路线</button>
+</nav>
+
+<main>
+    <section class="panel is-active" id="panel-chat">
+        <div class="hero" id="hero">
+            <h1>下一站，去哪儿？</h1>
+            <p>查天气、找车票，或一起规划游览路线。</p>
+        </div>
+        <form class="search" id="ask">
+            <input id="message" maxlength="500" autocomplete="off" placeholder="输入目的地、日期和旅行偏好…">
+            <button class="primary" type="submit">发送</button>
+        </form>
+        <div class="examples" id="examples">
+            <h2>试试这样问</h2>
+            <div class="grid">
+                {% for title, text in examples %}
+                <button class="card" data-ask="{{ text }}">
+                    <strong>{{ title }}</strong>
+                    <span>{{ text }}</span>
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="thread" id="thread" hidden></div>
+        <div id="progress" role="status" hidden></div>
+    </section>
+
+    <section class="panel" id="panel-weather">
+        <h2>三日天气</h2>
+        <div class="row">
+            <label class="field">城市<select id="weather-city"></select></label>
+            <label class="field">日期<select id="weather-date"></select></label>
+        </div>
+        <p class="caption" id="weather-source"></p>
+        <div class="day-card" id="weather-day"></div>
+        <div class="table" id="weather-table"></div>
+    </section>
+
+    <section class="panel" id="panel-tickets">
+        <h2>列车时刻与票价</h2>
+        <label class="field">线路<select id="ticket-route"></select></label>
+        <label class="field">筛选车次<input id="ticket-filter" placeholder="例如 G 或 G870"></label>
+        <p class="caption" id="ticket-source"></p>
+        <div class="table" id="ticket-table"></div>
+    </section>
+
+    <section class="panel" id="panel-places">
+        <h2>景点与路线</h2>
+        <div class="row journey">
+            <label class="field">出发地（可选）<input id="place-origin" maxlength="100" placeholder="例如 上海、杭州东站或酒店名称" aria-describedby="origin-help"></label>
+            <label class="field">目的地城市<select id="place-city"></select></label>
+        </div>
+        <p class="caption" id="origin-help">不填出发地时，路线从第一个景点开始。请勿输入私人住址。</p>
+        <p class="caption">选择想去的景点（最多三个）</p>
+        <div class="places" id="place-list"></div>
+        <label class="field">游览偏好<input id="place-preference" maxlength="100" placeholder="例如 半日游、带长辈、少走路"></label>
+        <button class="primary" id="plan">生成游览路线</button>
+        <div class="plan" id="plan-result" hidden>
+            <h2>建议路线</h2>
+            <p class="caption">时间仅供参考，实际交通请以导航和车次信息为准。</p>
+            <div class="route-map" id="route-map"></div>
+            <div class="plan-text" id="plan-text"></div>
+        </div>
+        <div class="details" id="place-details"></div>
+    </section>
+</main>
+</div>
+<dialog id="login-dialog">
+    <form id="login-form">
+        <header><h2 id="login-title">登录</h2><button type="button" class="ghost" id="close-login">关闭</button></header>
+        <p class="caption">账号和访客记录分开保存。退出后可继续查看本浏览器的访客对话。</p>
+        <label class="field">用户名<input name="username" required minlength="3" maxlength="32" placeholder="3–32 位中文、字母、数字或下划线" autocomplete="username"></label>
+        <label class="field">密码<input name="password" type="password" required minlength="8" maxlength="128" placeholder="至少 8 个字符" autocomplete="current-password"></label>
+        <p role="alert" id="login-error"></p>
+        <button class="primary" id="submit-login">登录</button>
+        <button class="ghost" type="button" id="toggle-login">创建账号</button>
+    </form>
+</dialog>
+
+<dialog id="profile">
+    <form id="prefs">
+        <header><h2>旅行偏好</h2><button type="button" class="ghost" id="dismiss">关闭</button></header>
+        <p class="caption">偏好适用于当前身份下的所有对话。规划和问答时，相关偏好会随请求发送给在线模型。请勿填写敏感信息。</p>
+        <label class="field">预算<input name="budget" maxlength="50" placeholder="每人每天 500 元"></label>
+        <label class="field">交通<input name="transport" maxlength="50" placeholder="高铁优先，市内坐地铁"></label>
+        <label class="field">兴趣<input name="interests" maxlength="100" placeholder="博物馆、自然风光"></label>
+        <label class="field">其他偏好<input name="notes" maxlength="300" placeholder="也可以在对话中输入 /记住 少走路"></label>
+        <div class="actions"><button class="primary">保存偏好</button>
+        <button type="button" class="ghost" id="forget">删除全部记忆</button></div>
+    </form>
+</dialog>
+
+<dialog id="services">
+    <header>
+        <h2>服务详情</h2>
+        <button class="ghost" id="close-services">关闭</button>
+    </header>
+    <p class="caption">服务卡片来自 A2A 专家。启动或重启服务后，可刷新卡片。</p>
+    <button class="ghost" id="refresh-services">刷新服务卡片</button>
+    <div id="service-list"></div>
+    <p class="caption">景点问答使用旅行知识库。预订仅作模拟演示。</p>
+</dialog>
+
+<script>
+const BASE = document.querySelector('meta[name="base"]').content;
+const $ = (selector) => document.querySelector(selector);
+const thread = $('#thread');
+const hero = $('#hero');
+const examples = $('#examples');
+
+let version = '';
+const changes = new BroadcastChannel('voyagemind-account');
+changes.onmessage = () => location.reload();
+const headers = () => ({'Content-Type':'application/json','X-Voyage-Version':version});
+async function api(path, body) {
+    const reply = await fetch(BASE + path, body ? {
+        method: 'POST',
+        headers: headers(),
+        body: JSON.stringify(body)
+    } : {headers:headers()});
+    if (reply.status === 409 && !path.startsWith('/api/auth/')) {
+        const issue = await reply.json();
+        if (issue.error?.includes('刷新')) location.reload();
+        throw new Error(issue.error || issue.detail || '对话已变化');
+    }
+    if (reply.headers.has('X-Voyage-Version')) version = reply.headers.get('X-Voyage-Version');
+    const data = await reply.json().catch(() => ({}));
+    if (reply.status === 401 && !path.startsWith('/api/auth/')) {
+        await fetch(BASE + '/api/auth/logout', {method:'POST'});
+        location.reload();
+        throw new Error('登录已过期');
+    }
+    if (!reply.ok) throw new Error(data.error || data.detail || '请求失败，请稍后重试');
+    return data;
+}
+
+function escapeHtml(text) {
+    return String(text ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
+}
+
+function markdown(text) {
+    const html = escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+    return html.split(/\n{2,}/).map((block) => `<p>${block.replace(/\n/g, '<br>')}</p>`).join('');
+}
+
+function bubble(role, content) {
+    const node = document.createElement('div');
+    node.className = `bubble ${role}`;
+    const body = role === 'user' ? `<p>${escapeHtml(content)}</p>` : markdown(content);
+    node.innerHTML = `<span class="who">${role === 'user' ? '你' : 'VoyageMind（智途）'}</span>${body}`;
+    return node;
+}
+
+function renderThread(messages) {
+    thread.replaceChildren(...messages.map((item) => bubble(item.role, item.content)));
+    thread.lastElementChild?.scrollIntoView({block: 'end', behavior: 'smooth'});
+}
+
+function showThread() {
+    thread.hidden = false;
+    hero.hidden = true;
+    examples.hidden = true;
+}
+
+const profile = $('#profile');
+let activeId = '', username = null, register = false;
+const loginDialog = $('#login-dialog');
+const menu = open => {
+    document.body.classList.toggle('rail-open',open);
+    $('#shade').hidden = !open;
+};
+$('#shade').onclick = () => menu(false);
+$('#menu').onclick = () => menu(true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+function listThreads(items) {
+    activeId = items[0].id;
+    $('#current-title').textContent = items[0].title;
+    $('#history-list').replaceChildren(...items.map(item => {
+        const b = document.createElement('button');
+        b.textContent = item.title;
+        b.title = item.title;
+        b.className = item.id === activeId ? 'selected' : '';
+        b.onclick = () => changeThread('switch',item.id);
+        return b;
+    }));
+}
+function display(data) {
+    version = data.version;
+    listThreads(data.conversations);
+    thread.hidden = !data.messages.length;
+    hero.hidden = examples.hidden = !thread.hidden;
+    renderThread(data.messages);
+}
+function busy(value) {
+    document.body.classList.toggle('busy',value);
+    document.querySelectorAll('#ask button,#message,#new-chat,#preferences,#plan,#create-chat,#history-list button,#rename,#remove-chat,#account').forEach(b=>b.disabled=value);
+}
+async function changeThread(action,target=activeId,title='') {
+    if (document.body.classList.contains('busy')) return;
+    busy(true);
+    try {
+        const data = await api('/api/conversations',{action,target,title});
+        menu(false);
+        $('[data-panel="chat"]').click();
+        $('#progress').hidden = true;
+        $('#plan-result').hidden = true;
+        display(data);
+        if (thread.hidden) window.scrollTo(0,0);
+    } catch(e) { alert(e.message); }
+    finally { busy(false); }
+}
+$('#create-chat').onclick = () => changeThread('new');
+$('#rename').onclick = () => {
+    const name = prompt('对话名称（最多 60 字）',$('#current-title').textContent);
+    if (name?.trim()) changeThread('rename',activeId,name.trim());
+};
+$('#remove-chat').onclick = () => {
+    if (confirm('删除当前对话？其他对话和偏好会保留。')) changeThread('delete');
+};
+$('#account').onclick = async () => {
+    menu(false);
+    if (username) {
+        if (confirm('退出当前账号，返回访客模式？')) {
+            await api('/api/auth/logout',{});
+            changes.postMessage('logout');
+            location.reload();
+        }
+    } else loginDialog.showModal();
+};
+$('#close-login').onclick = () => loginDialog.close();
+loginDialog.onclose = () => $('#login-form').reset();
+$('#toggle-login').onclick = () => {
+    register = !register;
+    $('#login-error').textContent = '';
+    $('#login-title').textContent = $('#submit-login').textContent = register ? '注册' : '登录';
+    $('#toggle-login').textContent = register ? '已有账号，去登录' : '创建账号';
+    $('#login-form input[type=password]').autocomplete = register ? 'new-password' : 'current-password';
+};
+$('#login-form').onsubmit = async e => {
+    e.preventDefault();
+    $('#submit-login').disabled = true;
+    try {
+        await api(register ? '/api/auth/register' : '/api/auth/login',Object.fromEntries(new FormData(e.target)));
+        changes.postMessage('login');
+        location.reload();
+    } catch(err) { $('#login-error').textContent = err.message; }
+    finally { $('#submit-login').disabled = false; }
+};
+busy(true);
+const ready = (async () => {
+    try {
+        const data = await api('/api/memory');
+        username = (await api('/api/auth/me')).username;
+        $('#account').textContent = username ? username + ' · 退出' : '登录 / 注册';
+        display(data);
+    } catch(e) { alert(e.message); }
+    finally { busy(false); }
+})();
+function step(label,done=false) {
+    const el = $('#progress');
+    el.hidden = false;
+    const previous = el.lastElementChild;
+    if (previous) previous.classList.add('finished');
+    const span = document.createElement('span');
+    span.textContent = label;
+    if (done) span.className='finished';
+    el.append(span);
+}
+$('#preferences').onclick = async () => {
+    const data = await api('/api/memory');
+    for (const input of profile.querySelectorAll('input')) input.value = data.profile[input.name] || '';
+    menu(false);
+    profile.showModal();
+};
+$('#dismiss').onclick = () => profile.close();
+$('#prefs').onsubmit = async event => {
+    event.preventDefault();
+    try {
+        await api('/api/memory/profile', Object.fromEntries(new FormData(event.target)));
+        profile.close();
+    } catch (e) { alert(e.message); }
+};
+$('#forget').onclick = async () => {
+    if (!confirm('永久删除当前身份下的全部对话和偏好？')) return;
+    await api('/api/reset?forget=true', {});
+    location.reload();
+};
+
+async function streamChat(body, pending) {
+    body.progress = true;
+    body.conversation = activeId;
+    $('#progress').replaceChildren();
+    step('已提交');
+    const response = await fetch(BASE + '/api/chat/stream', {
+        method:'POST', headers:headers(), body:JSON.stringify(body)
+    });
+    if ([401,409].includes(response.status)) location.reload();
+    if (!response.ok) throw new Error('请求失败，请检查输入后重试。');
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = '', answer = '';
+    while (true) {
+        const packet = await reader.read();
+        if (packet.done) throw new Error('连接已中断，请刷新后重试。');
+        buffer += packet.value;
+        const frames = buffer.split('\n\n');
+        buffer = frames.pop();
+        for (const frame of frames) {
+            if (!frame.startsWith('data: ')) continue;
+            const event = JSON.parse(frame.slice(6));
+            if (event.error) throw new Error(event.error);
+            if (event.stage) { step(event.stage); continue; }
+            if (event.done) { step('完成',true); return event.done; }
+            if (!answer) step('输出回答');
+            answer += event.delta;
+            pending.classList.remove('pending');
+            pending.textContent = answer;
+        }
+    }
+}
+
+async function send(text, extra) {
+    await ready;
+    if (!text || $('#message').disabled) return;
+    busy(true);
+    showThread();
+    thread.append(bubble('user', text));
+    const pending = document.createElement('div');
+    pending.className = 'bubble assistant pending';
+    pending.textContent = '正在整理旅行信息…';
+    thread.append(pending);
+    pending.scrollIntoView({block: 'end', behavior: 'smooth'});
+    try {
+        const data = await streamChat(Object.assign({message: text}, extra || {}), pending);
+        display(data);
+    } catch (error) {
+        $('#progress').hidden = true;
+        pending.replaceWith(bubble('assistant', error.message));
+    } finally {
+        busy(false);
+    }
+}
+
+$('#ask').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = $('#message');
+    const text = input.value.trim();
+    input.value = '';
+    send(text);
+});
+
+$('#examples').addEventListener('click', (event) => {
+    const card = event.target.closest('[data-ask]');
+    if (!card) return;
+    showThread();
+    send(card.dataset.ask);
+});
+
+$('#new-chat').addEventListener('click', async () => {
+    await ready;
+    if (thread.children.length && !confirm('清空当前对话？已保存的旅行偏好会保留。')) return;
+    await api('/api/reset', {});
+    $('#progress').hidden = true;
+    display(await api('/api/memory'));
+});
+
+document.querySelectorAll('.tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((item) => item.classList.toggle('is-active', item === tab));
+        document.querySelectorAll('.panel').forEach((panel) => panel.classList.toggle('is-active', panel.id === `panel-${tab.dataset.panel}`));
+        if (tab.dataset.panel === 'weather') loadFeed('weather');
+        if (tab.dataset.panel === 'tickets') loadFeed('tickets');
+        if (tab.dataset.panel === 'places') loadPlaces();
+    });
+});
+
+function renderTable(rows) {
+    if (!rows.length) return '<p class="caption">暂无数据，请稍后刷新。</p>';
+    const columns = Object.keys(rows[0]);
+    const head = columns.map((name) => `<th>${escapeHtml(name)}</th>`).join('');
+    const body = rows.map((row) => `<tr>${columns.map((name) => `<td>${escapeHtml(row[name] ?? '')}</td>`).join('')}</tr>`).join('');
+    return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+const feedRows = {weather: [], tickets: []};
+
+async function loadFeed(kind, name) {
+    const select = kind === 'weather' ? $('#weather-city') : $('#ticket-route');
+    const table = kind === 'weather' ? $('#weather-table') : $('#ticket-table');
+    const caption = kind === 'weather' ? $('#weather-source') : $('#ticket-source');
+    const query = name || (select.value || '');
+    try {
+        const data = await api(`/api/feed?kind=${kind}${query ? `&name=${encodeURIComponent(query)}` : ''}`);
+        if (!select.options.length) {
+            data.options.forEach((option) => select.add(new Option(option, option)));
+            if (!select.value) select.value = data.name;
+        }
+        feedRows[kind] = data.rows;
+        if (data.error) {
+            table.innerHTML = `<p class="caption">${escapeHtml(data.error)}</p>`;
+            caption.textContent = '';
+            return;
+        }
+        if (kind === 'weather') renderWeather(data.rows);
+        table.innerHTML = renderTable(kind === 'tickets' ? filterTickets(data.rows) : data.rows);
+        caption.textContent = `数据更新于 ${data.updated}，来源 ${data.source}`;
+    } catch (error) {
+        table.innerHTML = `<p class="caption">${escapeHtml(error.message)}</p>`;
+    }
+}
+
+function renderWeather(rows) {
+    const dates = $('#weather-date');
+    const previous = dates.value;
+    dates.replaceChildren(...rows.map((row) => new Option(row['日期'], row['日期'])));
+    if (rows.some((row) => row['日期'] === previous)) dates.value = previous;
+    renderDay(rows);
+}
+
+function renderDay(rows) {
+    const card = $('#weather-day');
+    const row = rows.find((item) => item['日期'] === $('#weather-date').value) || rows[0];
+    if (!row) {
+        card.innerHTML = '';
+        return;
+    }
+    const night = row['夜间'] && row['夜间'] !== row['白天'] ? `，夜间 ${escapeHtml(row['夜间'])}` : '';
+    card.innerHTML = `
+        <div class="day-head">
+            <strong>${escapeHtml(row['日期'])}</strong>
+            <span>${escapeHtml(row['白天'] || '')}${night}</span>
+        </div>
+        <div class="day-grid">
+            <div><span>气温</span><b>${row['最低温 °C']} ~ ${row['最高温 °C']} °C</b></div>
+            <div><span>降水</span><b>${row['降水 mm']} mm</b></div>
+            <div><span>湿度</span><b>${row['湿度 %'] ?? '—'}%</b></div>
+            <div><span>风力</span><b>${escapeHtml(`${row['风向'] || ''}${row['风力'] || ''}`) || '—'}</b></div>
+            <div><span>紫外线</span><b>${row['紫外线'] ?? '—'}</b></div>
+        </div>`;
+}
+
+function filterTickets(rows) {
+    const keyword = $('#ticket-filter').value.trim().toUpperCase();
+    return keyword ? rows.filter((row) => String(row['车次'] || '').toUpperCase().includes(keyword)) : rows;
+}
+
+$('#weather-city').addEventListener('change', (event) => loadFeed('weather', event.target.value));
+$('#weather-date').addEventListener('change', () => renderDay(feedRows.weather));
+$('#ticket-route').addEventListener('change', (event) => loadFeed('tickets', event.target.value));
+$('#ticket-filter').addEventListener('input', () => {
+    $('#ticket-table').innerHTML = renderTable(filterTickets(feedRows.tickets));
+});
+
+let placeData = null;
+
+async function loadPlaces() {
+    if (placeData) return;
+    try {
+        const result = await api('/api/places');
+        if (placeData) return;
+        placeData = result;
+    } catch (error) {
+        $('#place-list').innerHTML = `<p class="caption">${escapeHtml(error.message)}</p>`;
+        return;
+    }
+    const select = $('#place-city');
+    Object.keys(placeData).forEach((city) => select.add(new Option(city, city)));
+    renderPlaces();
+}
+
+function renderPlaces() {
+    const city = $('#place-city').value;
+    const items = placeData[city] || [];
+    $('#place-list').innerHTML = items.map((guide) => `
+        <label class="place"><input type="checkbox" value="${escapeHtml(guide.title)}"><span>${escapeHtml(guide.title)}</span></label>
+    `).join('');
+    $('#place-details').innerHTML = items.map((guide) => `
+        <details>
+            <summary>${escapeHtml(guide.title)}</summary>
+            ${guide.passages.map((fact) => `<p>${escapeHtml(fact)}</p>`).join('')}
+            ${guide.url ? `<p><a href="${escapeHtml(guide.url)}" target="_blank" rel="noreferrer">携程景点资料</a></p>` : ''}
+        </details>
+    `).join('');
+}
+
+$('#place-city').addEventListener('change', renderPlaces);
+$('#panel-places').addEventListener('input', () => { $('#plan-result').hidden = true; });
+$('#place-list').addEventListener('change', (event) => {
+    const checked = $('#place-list').querySelectorAll('input:checked');
+    if (checked.length > 3) {
+        event.target.checked = false;
+        alert('最多选择三个景点');
+    }
+});
+
+function routeMap(stops) {
+    return '<ol class="itinerary">' + stops.map((stop,index) => {
+        const number = index + (stops[0].origin && !stops[0].visit ? 0 : 1);
+        const label = stop.origin ? (stop.visit ? '出发地 · 第 1 站' : '出发地') : `第 ${number} 站`;
+        const time = [stop.time, stop.stay].filter(Boolean).join(' · ');
+        return `<li><small>${label}</small><strong>${escapeHtml(stop.name)}</strong>
+            ${time ? '<span>' + escapeHtml(time) + '</span>' : ''}
+            ${stop.tip ? '<span>' + escapeHtml(stop.tip) + '</span>' : ''}</li>`;
+    }).join('') + '</ol>';
+}
+
+$('#plan').addEventListener('click', async () => {
+    const city = $('#place-city').value;
+    const origin = $('#place-origin').value.trim();
+    const titles = [...$('#place-list').querySelectorAll('input:checked')].map((box) => box.value);
+    if (!titles.length) {
+        alert('请至少选择一个景点');
+        return;
+    }
+    const card = $('#plan-result');
+    const fields = document.querySelectorAll('#panel-places input, #place-city');
+    fields.forEach(el => el.disabled = true);
+    busy(true);
+    card.hidden = false;
+    $('#route-map').innerHTML = '';
+    $('#plan-text').innerHTML = '<p class="caption">正在规划路线…</p>';
+    try {
+        const data = await api('/api/plan', {origin, city, conversation: activeId, places: titles, preference: $('#place-preference').value.trim()});
+        $('#route-map').innerHTML = data.stops && data.stops.length ? routeMap(data.stops) : '';
+        showThread();
+        display(data);
+        $('#plan-text').innerHTML = markdown(data.answer);
+        card.scrollIntoView({block: 'start', behavior: 'smooth'});
+    } catch (error) {
+        $('#plan-text').innerHTML = `<p class="caption">${escapeHtml(error.message)}</p>`;
+    } finally {
+        fields.forEach(el => el.disabled = false);
+        busy(false);
+    }
+});
+
+const dialog = $('#services');
+
+async function loadServices() {
+    const list = $('#service-list');
+    list.innerHTML = '<p class="caption">正在获取服务卡片…</p>';
+    try {
+        const cards = await api('/api/services');
+        list.innerHTML = cards.map((card) => `
+            <details class="service" ${card.skills.length ? 'open' : ''}>
+                <summary>${escapeHtml(card.label)} · ${card.skills.length ? '已获取卡片' : '未获取卡片'}</summary>
+                <p>${escapeHtml(card.name)}</p>
+                <code>${escapeHtml(card.url)}</code>
+                <p>${escapeHtml(card.description || '请检查对应专家服务是否已启动。')}</p>
+                ${card.skills.map((skill) => `<p>${escapeHtml(skill)}</p>`).join('')}
+            </details>
+        `).join('');
+    } catch (error) {
+        list.innerHTML = `<p class="caption">${escapeHtml(error.message)}</p>`;
+    }
+}
+
+$('#open-services').addEventListener('click', () => {
+    menu(false);
+    dialog.showModal();
+    loadServices();
+});
+$('#close-services').addEventListener('click', () => dialog.close());
+$('#refresh-services').addEventListener('click', loadServices);
+</script>
+</body>
+</html>
